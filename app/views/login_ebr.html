@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yobel EBR - Iniciar Sesión</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --yobel-yellow: #F0DE32;
@@ -79,12 +79,14 @@
             padding: 12px; border: 1.5px solid var(--yobel-blue); border-radius: 10px; outline: none;
         }
     </style>
+    <!-- Diseño único de acceso (replica YOBELSID) -->
+    <link rel="stylesheet" href="/static/css/acceso_yobel.css">
 </head>
 <body>
 
 <div class="card">
     <span class="logo-texto">yobel</span>
-    <h1>INGRESO AL EBR</h1>
+    <h1>INGRESO AL <span>EBR</span></h1>
     <p class="subtitulo">Electronic Batch Record</p>
 
     <!-- PANTALLA 1: credenciales -->
@@ -131,7 +133,13 @@
             <button type="submit" class="btn btn-azul">VALIDAR CÓDIGO</button>
         </form>
     </div>
+
+    <!-- Acceso directo al generador de códigos -->
+    <div class="separador">¿Aún no tienes tu código?</div>
+    <a href="/otp/" target="ebr_generador_codigos" class="btn-secundario" title="Se abre en una pestaña nueva; esta pantalla se conserva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg> Generar código de verificación</a>
 </div>
+
+<footer class="yobel-footer">© 2026&nbsp;<span>YOBEL</span>&nbsp;| ELECTRONIC BATCH RECORD</footer>
 
 <script>
     const pantallaCredenciales = document.getElementById('pantallaCredenciales');

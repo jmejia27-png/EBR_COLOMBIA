@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yobel - Generador de Códigos de Verificación</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --yobel-yellow: #F0DE32;
@@ -337,6 +337,8 @@
         .modal h2 { font-size: 1rem; font-weight: 800; margin: 0 0 8px; }
         .modal p.descripcion { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 18px; }
     </style>
+    <!-- Diseño único de acceso (replica YOBELSID) -->
+    <link rel="stylesheet" href="/static/css/acceso_yobel.css">
 </head>
 <body>
 
@@ -345,7 +347,7 @@
         <span class="logo-texto">yobel</span>
     </div>
 
-    <h1 class="titulo">GENERADOR DE CÓDIGOS DE VERIFICACIÓN</h1>
+    <h1 class="titulo">GENERADOR DE CÓDIGOS DE <span>VERIFICACIÓN</span></h1>
     <p class="subtitulo">Autenticación previa al ingreso al EBR</p>
 
     <form id="formOTP" novalidate>
@@ -391,6 +393,10 @@
             <span class="timer-badge">Expiración en: <span id="timer">60</span>s</span>
         </div>
     </div>
+
+    <!-- Acceso directo al ingreso del EBR -->
+    <div class="separador">¿Ya tienes tu código?</div>
+    <p class="nota-volver">Copia el código y regresa a la pestaña <b>INGRESO AL EBR</b> para escribirlo.</p>
 </div>
 
 <div id="overlayCambioPassword" class="overlay">
@@ -409,6 +415,8 @@
         </form>
     </div>
 </div>
+
+<footer class="yobel-footer">© 2026&nbsp;<span>YOBEL</span>&nbsp;| ELECTRONIC BATCH RECORD</footer>
 
 <script>
     let intervaloTimer = null;
