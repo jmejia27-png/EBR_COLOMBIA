@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yobel - Panel de Administración</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --yobel-yellow: #F0DE32;
@@ -388,6 +388,8 @@
             .area-principal { padding: 22px 18px; }
         }
     </style>
+    <!-- Diseño del ecosistema YOBELSID -->
+    <link rel="stylesheet" href="/static/css/panel_admin_yobel.css">
 </head>
 
 <body>
@@ -395,8 +397,9 @@
 <!-- ============ PANTALLA 1: LOGIN ============ -->
 <div id="pantallaLogin">
     <div class="card-login">
-        <h1>PANEL DE ADMINISTRACIÓN</h1>
-        <p class="subtitulo">YOBEL · GENERADOR DE TOKENS EBR</p>
+        <span class="logo-texto">yobel</span>
+        <h1>PANEL DE <span>ADMINISTRACIÓN</span></h1>
+        <p class="subtitulo">Control de usuarios del EBR</p>
 
         <form id="formLogin">
             <div class="campo">
@@ -419,35 +422,49 @@
     <div class="layout">
 
         <!-- ---------- SIDEBAR ---------- -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-marca">
                 <span class="punto"></span>
-                <div>
+                <div class="sidebar-marca-txt">
                     <h1>YOBEL</h1>
                     <span>Panel de Administración de usuarios</span>
                 </div>
+                <button type="button" id="btnColapsarSidebar" class="sidebar-colapsar" title="Ocultar menú" aria-label="Ocultar o mostrar el menú lateral" aria-expanded="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
             </div>
 
-            <p class="sidebar-seccion-label">Buscar</p>
-            <input type="text" id="inputBusqueda" placeholder="Usuario o correo...">
+            <div class="sidebar-busqueda">
+                <p class="sidebar-seccion-label">Buscar</p>
+                <input type="text" id="inputBusqueda" placeholder="Usuario o correo...">
+            </div>
 
             <p class="sidebar-seccion-label">Acciones</p>
             <div class="sidebar-acciones">
-                <button id="btnNuevoUsuario" class="btn">+ Nuevo usuario</button>
-                <button id="btnRestablecerPassword" class="btn btn-azul">Restablecer contraseña</button>
+                <button id="btnNuevoUsuario" class="btn btn-menu" title="Nuevo usuario">
+                    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+                    <span class="lbl">Nuevo usuario</span>
+                </button>
+                <button id="btnRestablecerPassword" class="btn btn-menu" title="Restablecer contraseña">
+                    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg></span>
+                    <span class="lbl">Restablecer contraseña</span>
+                </button>
             </div>
 
             <div class="sidebar-spacer"></div>
 
             <div class="sidebar-footer">
-                <button id="btnLogout" class="btn">Cerrar sesión</button>
+                <button id="btnLogout" class="btn btn-menu btn-salir" title="Cerrar sesión">
+                    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span>
+                    <span class="lbl">Cerrar sesión</span>
+                </button>
             </div>
         </aside>
 
         <!-- ---------- ÁREA PRINCIPAL ---------- -->
         <main class="area-principal">
             <div class="encabezado-principal">
-                <h2>Gestión de Usuarios</h2>
+                <h2>Gestión de <span>Usuarios</span></h2>
                 <p>Consulta, crea y administra los accesos al generador de tokens y login EBR.</p>
             </div>
 
@@ -910,5 +927,26 @@
 
 </script>
 
+<script>
+    /* Barra lateral: ocultar / mostrar (se recuerda en este navegador) */
+    (function () {
+        const layout = document.querySelector('.layout');
+        const boton = document.getElementById('btnColapsarSidebar');
+        if (!layout || !boton) return;
+        function aplicar(colapsado) {
+            layout.classList.toggle('sidebar-colapsado', colapsado);
+            boton.setAttribute('aria-expanded', String(!colapsado));
+            boton.title = colapsado ? 'Mostrar menú' : 'Ocultar menú';
+        }
+        let guardado = false;
+        try { guardado = localStorage.getItem('ebr_sidebar_colapsado') === '1'; } catch (e) {}
+        aplicar(guardado);
+        boton.addEventListener('click', () => {
+            const colapsado = !layout.classList.contains('sidebar-colapsado');
+            aplicar(colapsado);
+            try { localStorage.setItem('ebr_sidebar_colapsado', colapsado ? '1' : '0'); } catch (e) {}
+        });
+    })();
+</script>
 </body>
 </html>

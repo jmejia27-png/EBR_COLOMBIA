@@ -1,0 +1,243 @@
+/* =====================================================================
+   panel_admin_yobel.css — Panel de Administración de usuarios (CU-00)
+   con el diseño del ecosistema YOBELSID (EcosistemaEstilos.html):
+   login igual al de acceso, barra lateral con degradado Yobel,
+   encabezado blanco, tabla "Excel Yobel", botones y modales estándar.
+   Solo presentación: se carga DESPUÉS del <style> propio de la página
+   y no cambia ningún id ni la lógica de JavaScript.
+===================================================================== */
+
+:root {
+  --yobel-yellow: #F0DE32;
+  --yobel-blue: #59C1E6;
+  --yobel-blue-dark: #0E7FA8;
+  --yobel-dark: #1A1C1E;
+  --yobel-black: #1A1C1E;
+  --yobel-black-soft: #24272A;
+  --yobel-gray: #64748B;
+  --ink: #1A1C1E;
+  --ink-soft: #64748B;
+  --line: #E2E8F0;
+  --white-glass: rgba(255, 255, 255, 0.7);
+  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+body { font-family: 'Barlow', 'Segoe UI', Arial, sans-serif; background: #F4F7F9; color: var(--yobel-dark); }
+
+/* ================= LOGIN (igual al login del EBR) ================= */
+#pantallaLogin {
+  background: radial-gradient(circle at top left, #ffffff 0%, #f0f4f8 100%);
+  padding: 24px 16px 70px;
+}
+.card-login {
+  background: var(--white-glass);
+  backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border: 2px solid transparent;
+  border-radius: 35px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  max-width: 440px;
+  padding: 40px;
+  text-align: center;
+  transition: var(--transition);
+  animation: ybFadeIn 0.8s ease;
+}
+.card-login:hover { border-color: var(--yobel-yellow); box-shadow: 0 25px 50px rgba(240, 222, 50, 0.2); }
+.card-login form { text-align: left; }
+.logo-texto { display: block; font-weight: 900; font-size: 2.6rem; letter-spacing: -2px; line-height: 1; color: var(--yobel-dark); margin-bottom: 14px; text-align: center; }
+.card-login h1 { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; line-height: 1.25; text-transform: uppercase; color: var(--yobel-dark); margin: 0 0 6px; }
+.card-login h1 span { background: var(--yobel-yellow); padding: 0 10px; border-radius: 8px; box-shadow: 0 4px 15px rgba(240, 222, 50, 0.3); }
+.card-login .subtitulo { font-size: 0.8rem; font-weight: 600; color: var(--yobel-gray); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 26px; }
+
+/* ================= CAMPOS (.yobel-input / .field-group) ================= */
+.campo label { font-size: 11px; font-weight: 800; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+.campo input, .campo select {
+  font-family: 'Barlow', sans-serif; font-size: 15px; color: var(--yobel-dark);
+  border: 1px solid #ddd; border-radius: 12px; background: #fff; padding: 13px 15px;
+  transition: border-color 0.3s ease;
+}
+.campo input:focus, .campo select:focus { border-color: var(--yobel-blue); box-shadow: none; }
+
+/* ================= BOTONES ================= */
+/* Principal: oscuro que pasa a azul (igual a INGRESAR) */
+.btn {
+  background: var(--yobel-dark); color: #fff;
+  font-family: inherit; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+  border: none; border-radius: 12px; padding: 14px; transition: var(--transition);
+}
+.btn:hover { background: var(--yobel-blue); color: #fff; transform: translateY(-2px); box-shadow: none; }
+/* Azul Yobel (acción secundaria) */
+.btn-azul { background: var(--yobel-blue); color: var(--yobel-dark); }
+.btn-azul:hover { background: var(--yobel-dark); color: #fff; box-shadow: none; }
+/* Cancelar: gris del ecosistema */
+.btn-secundario { background: #E2E8F0; color: var(--yobel-dark); border: none; }
+.btn-secundario:hover { background: #CBD5E1; color: var(--yobel-dark); transform: translateY(-2px); }
+
+/* ================= BARRA LATERAL (degradado del shell YOBELSID) ================= */
+.sidebar {
+  background: linear-gradient(180deg, #59C1E6 0%, #6CC7C4 34%, #9BD27E 62%, #D6DA45 84%, #F0DE32 100%);
+  color: var(--yobel-dark);
+  box-shadow: 4px 0 18px rgba(15, 23, 42, .10);
+  width: 248px;
+}
+.sidebar-marca { border-bottom: 1px solid rgba(26, 28, 30, .12); }
+.sidebar-marca .punto {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--yobel-dark); position: relative;
+}
+.sidebar-marca .punto::after {
+  content: "Y"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--yobel-yellow); font-weight: 900; font-size: 20px;
+}
+.sidebar-marca h1 { color: var(--yobel-dark); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.sidebar-marca span { color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.sidebar-seccion-label { color: rgba(26, 28, 30, .62); font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+.sidebar input#inputBusqueda {
+  background: rgba(255, 255, 255, .75); border: 1px solid rgba(26, 28, 30, .12);
+  color: var(--yobel-dark); font-family: 'Barlow', sans-serif; font-size: 14px; border-radius: 10px;
+}
+.sidebar input#inputBusqueda::placeholder { color: #64748B; }
+.sidebar input#inputBusqueda:focus { border-color: var(--yobel-dark); background: #fff; }
+/* Botones de la barra = ítems del shell (oscuro con letra amarilla / translúcido) */
+.sidebar-acciones .btn { font-size: 12.5px; padding: 11px 14px; border-radius: 10px; }
+.sidebar-acciones .btn:not(.btn-azul) { background: var(--yobel-dark); color: var(--yobel-yellow); box-shadow: 0 4px 12px rgba(26, 28, 30, .25); }
+.sidebar-acciones .btn:not(.btn-azul):hover { background: #000; color: var(--yobel-yellow); }
+.sidebar-acciones .btn-azul { background: rgba(255, 255, 255, .6); color: var(--yobel-dark); }
+.sidebar-acciones .btn-azul:hover { background: rgba(255, 255, 255, .9); color: var(--yobel-dark); }
+.sidebar-footer { border-top: 1px solid rgba(26, 28, 30, .12); }
+.sidebar-footer .btn { background: rgba(255, 255, 255, .45); color: var(--yobel-dark); border: none; border-radius: 10px; }
+.sidebar-footer .btn:hover { background: var(--yobel-dark); color: #fff; transform: none; }
+
+/* ================= ENCABEZADO DEL ÁREA PRINCIPAL ================= */
+.area-principal { padding: 32px 38px; }
+.encabezado-principal {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 22px; box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+}
+.encabezado-principal h2 { font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; color: var(--yobel-dark); }
+.encabezado-principal h2 span { color: var(--yobel-blue); }
+.encabezado-principal p { font-size: 13px; font-weight: 600; color: var(--yobel-gray); }
+
+/* ================= TABLA (yobel-excel-table) ================= */
+.panel-tabla { border: 1px solid #dee2e6; border-radius: 12px; box-shadow: none; background: #fff; overflow: auto; }
+table { border-collapse: separate; border-spacing: 0; }
+thead th {
+  background: #f1f3f4; color: var(--yobel-dark);
+  font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .03em;
+  border-bottom: 2px solid #bbb; border-right: 1px solid #e0e0e0; white-space: nowrap;
+}
+thead th:last-child { border-right: none; }
+tbody tr { border-bottom: none; }
+tbody td { font-size: 13px; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background-color: #f2f7ff; }
+.fila-vacia { color: #94A3B8; font-weight: 700; }
+
+/* Etiquetas */
+.badge { border-radius: 50px; font-weight: 800; font-size: 11px; padding: 4px 12px; letter-spacing: .03em; text-transform: uppercase; }
+.badge-rol { background: rgba(89, 193, 230, .18); color: var(--yobel-blue-dark); }
+
+/* Botones de fila (btn-yobel-action) */
+.btn-fila {
+  border: none; border-radius: 8px; padding: 8px 14px;
+  font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
+  background: var(--yobel-blue); color: var(--yobel-dark);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .1); transition: transform .2s, filter .2s;
+}
+.btn-fila.desactivar { background: #E53935; color: #fff; border: none; }
+.btn-fila:hover { opacity: 1; transform: translateY(-2px); filter: brightness(.95); box-shadow: 0 4px 8px rgba(0, 0, 0, .15); }
+
+/* ================= MENSAJES ================= */
+.mensaje { font-weight: 800; border-radius: 12px; }
+
+/* ================= MODALES (modal-content-premium) ================= */
+.overlay { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.modal {
+  border-top: none; border-radius: 20px; padding: 30px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, .3); animation: ybSlideUp .3s ease-out;
+  font-family: 'Barlow', sans-serif;
+}
+.modal h2 { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; color: var(--yobel-dark); padding-bottom: 14px; border-bottom: 1px solid #eee; }
+.modal-acciones { padding-top: 16px; border-top: 1px solid #eee; margin-top: 10px; }
+.ficha-usuario { background: rgba(89, 193, 230, .12); border-radius: 12px; font-weight: 600; }
+
+@keyframes ybFadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ybSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 860px) {
+  .sidebar { width: 100%; }
+  .area-principal { padding: 22px 18px; }
+}
+@media (max-width: 480px) {
+  .card-login { padding: 30px 22px; border-radius: 25px; }
+  .logo-texto { font-size: 2.2rem; }
+}
+
+/* =====================================================================
+   AJUSTES v2: barra lateral contraíble, botones de menú iguales,
+   botones y etiquetas de la tabla con el mismo ancho
+===================================================================== */
+
+/* ---------- Barra lateral contraíble ---------- */
+.sidebar { width: 248px; transition: width .2s ease; overflow: hidden; }
+.sidebar-marca { position: relative; }
+.sidebar-marca-txt { flex: 1; min-width: 0; }
+.sidebar-colapsar {
+  flex-shrink: 0; width: 30px; height: 30px; border: none; border-radius: 8px; padding: 0;
+  background: rgba(255, 255, 255, .5); color: var(--yobel-dark); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s;
+}
+.sidebar-colapsar:hover { background: rgba(255, 255, 255, .85); }
+.sidebar-colapsar svg { width: 18px; height: 18px; }
+
+/* ---------- Botones del menú: todos iguales ---------- */
+.sidebar-acciones { gap: 10px; }
+.sidebar .btn-menu,
+.sidebar-acciones .btn.btn-menu,
+.sidebar-footer .btn.btn-menu {
+  display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+  width: 100%; min-height: 46px; padding: 0 14px;
+  border: none; border-radius: 10px;
+  background: var(--yobel-dark); color: var(--yobel-yellow);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-align: left;
+  box-shadow: 0 4px 12px rgba(26, 28, 30, .25); white-space: normal; line-height: 1.2;
+}
+.sidebar .btn-menu:hover { background: #000; color: var(--yobel-yellow); transform: translateY(-2px); }
+.sidebar .btn-menu .ico { width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.sidebar .btn-menu .ico svg { width: 19px; height: 19px; }
+.sidebar .btn-menu .lbl { overflow: hidden; text-overflow: ellipsis; }
+/* Cerrar sesión: mismo tamaño, variante clara para diferenciarlo */
+.sidebar-footer .btn.btn-menu.btn-salir { background: rgba(255, 255, 255, .6); color: var(--yobel-dark); box-shadow: none; }
+.sidebar-footer .btn.btn-menu.btn-salir:hover { background: var(--yobel-dark); color: #fff; }
+
+/* ---------- Estado contraído ---------- */
+.layout.sidebar-colapsado .sidebar { width: 76px; padding-left: 12px; padding-right: 12px; }
+.layout.sidebar-colapsado .sidebar-marca { flex-direction: column; gap: 10px; padding: 0 0 18px; }
+.layout.sidebar-colapsado .sidebar-marca-txt,
+.layout.sidebar-colapsado .sidebar-busqueda,
+.layout.sidebar-colapsado .sidebar-seccion-label,
+.layout.sidebar-colapsado .btn-menu .lbl { display: none; }
+.layout.sidebar-colapsado .sidebar-colapsar { transform: rotate(180deg); }
+.layout.sidebar-colapsado .sidebar .btn-menu { justify-content: center; padding: 0; }
+
+/* ---------- Tabla: botones y etiquetas del mismo ancho ---------- */
+.btn-fila {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 120px; min-height: 34px; padding: 0 10px;
+}
+td .badge { display: inline-block; min-width: 116px; text-align: center; }
+tbody td:last-child { text-align: center; }
+thead th:last-child { text-align: center; }
+
+@media (max-width: 860px) {
+  .sidebar, .layout.sidebar-colapsado .sidebar { width: 100%; height: auto; }
+  .layout.sidebar-colapsado .sidebar-marca { flex-direction: row; padding-bottom: 0; border-bottom: none; margin-bottom: 0; }
+  .layout.sidebar-colapsado .sidebar-acciones,
+  .layout.sidebar-colapsado .sidebar-footer { display: none; }
+  .layout.sidebar-colapsado .sidebar-colapsar { transform: rotate(-90deg); }
+}
+
+/* Ajuste: textos largos del menú en dos líneas, área principal a todo el ancho */
+.sidebar .btn-menu { white-space: normal; line-height: 1.2; padding-top: 8px; padding-bottom: 8px; }
+.sidebar .btn-menu .lbl { overflow: visible; text-overflow: clip; }
+.area-principal { max-width: none; }
+td .badge { min-width: 130px; }
