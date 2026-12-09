@@ -22,7 +22,14 @@
             headers['Content-Type'] = 'application/json';
             opciones = { ...opciones, body: JSON.stringify(opciones.json) };
         }
-        const respuesta = await fetch(ruta, { ...opciones, headers });
+        let respuesta;
+        try {
+            respuesta = await fetch(ruta, { ...opciones, headers });
+        } catch (e) {
+            // Sin red o servidor apagado: se entrega como respuesta fallida para que cada pantalla lo muestre.
+            return new Response(JSON.stringify({ detail: 'No fue posible comunicarse con el servidor. Verifique su conexión e intente de nuevo.' }),
+                { status: 503, headers: { 'Content-Type': 'application/json' } });
+        }
         if (respuesta.status === 401) { irALogin(); throw new Error('Sesión vencida'); }
         return respuesta;
     }
@@ -35,7 +42,7 @@
             if (Array.isArray(data.detail)) return { mensaje: 'Datos inválidos.', errores: [] };
             return { mensaje: data.detail?.mensaje || 'Ocurrió un error inesperado.', errores: data.detail?.errores || [], datos: data.detail };
         } catch (e) {
-            return { mensaje: 'No fue posible comunicarse con el servidor.', errores: [] };
+            return { mensaje: `El servidor respondió con un error (código ${respuesta.status}). Informe al administrador del sistema.`, errores: [] };
         }
     }
 

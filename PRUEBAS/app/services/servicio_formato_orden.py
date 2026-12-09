@@ -217,9 +217,11 @@ class ServicioFormatoOrden:
     def listar_en_desarrollo(db: Session) -> list[dict]:
         ordenes = (db.query(OrdenTrabajo).filter(OrdenTrabajo.estado == EstadoOrden.EN_DESARROLLO)
                    .order_by(OrdenTrabajo.desarrollo_en.desc()).limit(500).all())
+        if not ordenes:  # sin órdenes en desarrollo la lista va vacía; no hace falta consultar formatos
+            return []
         docs = {d.orden_id: d for d in db.query(DocumentoFormato).filter(
             DocumentoFormato.codigo_formato == CODIGO_FORMATO,
-            DocumentoFormato.orden_id.in_([o.id for o in ordenes] or [uuid.uuid4()])).all()}
+            DocumentoFormato.orden_id.in_([o.id for o in ordenes])).all()}
         return [{"orden": o, "documento": docs.get(o.id)} for o in ordenes]
 
     # ------------------------------------------------------------------ validación de datos
